@@ -11,8 +11,10 @@ export interface Config {
     command?: string;
     /** Working directory for the server command. */
     workdir?: string;
+    /** Time allowed for the server process group to exit after SIGTERM. */
+    stopGraceMs?: number;
 }
 export declare const Config: z<Config>;
-/** Start the MLX server and let the shell service own its process lifetime. */
+/** Start the MLX server as a native child process, outside DSH shell execution. */
 export declare function apply(ctx: Context, config: Config): void;
 //# sourceMappingURL=index.d.ts.map
